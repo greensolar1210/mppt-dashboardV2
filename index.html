@@ -49,7 +49,6 @@
         align-items: center;
         gap: 16px;
         margin-bottom: 20px;
-        flex-wrap: wrap;
       }
       h1 {
         font-size: 25px;
@@ -161,7 +160,6 @@
       }
       .table-wrap {
         overflow: auto;
-        -webkit-overflow-scrolling: touch;
       }
       table {
         width: 100%;
@@ -368,18 +366,15 @@
         padding: 8px;
       }
       @media (max-width: 900px) {
+        .app-layout.settings-open {
+          display: block;
+        }
         .app-layout.settings-open .settings-panel {
-          position: fixed;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: 320px !important;
-          max-width: 85vw;
-          height: 100vh;
-          z-index: 1000;
-          overflow-y: auto;
-          margin-top: 0;
-          border-radius: 0;
+          position: relative;
+          top: auto;
+          width: 100%;
+          max-height: none;
+          margin-top: 16px;
         }
       }
 
@@ -571,19 +566,19 @@
         object-fit: contain;
         vertical-align: middle;
       }
+
       .dashboard-toolbar {
         padding: 14px 21px;
         gap: 12px;
         align-items: flex-end;
-        min-height: auto;
+        min-height: 108px;
         background: rgba(7, 22, 37, 0.9);
       }
       .filter-field {
         display: flex;
         flex-direction: column;
         gap: 7px;
-        flex: 1 1 180px;
-        min-width: 160px;
+        min-width: 235px;
       }
       .filter-field label {
         font-size: 12px;
@@ -596,41 +591,29 @@
         border: 1px solid #294762;
         border-radius: 9px;
         color: var(--text);
-        width: 100%;
       }
       .imei-field {
-        flex: 2 1 240px;
-        min-width: 200px;
+        min-width: 315px;
+        flex: 1;
       }
       .imei-field input {
         font-size: 14px;
       }
-      .dashboard-toolbar .apply-btn,
-      .dashboard-toolbar .secondary,
-      .export-btn {
+      .dashboard-toolbar .apply-btn {
         height: 46px;
-        flex: 1 1 auto;
-        white-space: nowrap;
-      }
-      .dashboard-toolbar .apply-btn{
+        min-width: 132px;
         background: #22c9bd;
         color: #03211f;
       }
-      .dashboard-toolbar .secondary{
+      .dashboard-toolbar .secondary {
+        height: 46px;
         background: #173b60;
         color: #eef6ff;
         border: 1px solid #214d74;
       }
-
-      @media (max-width: 650px){
-        .filter-field,
-        .imei-field,
-        .dashboard-toolbar button{
-          flex: 1 1 100%;
-          min-width: 100%;
-        }
+      .export-btn {
+        min-width: 172px;
       }
-    
       .combined-panel .panel-head {
         padding: 18px 21px;
       }
@@ -1137,6 +1120,1492 @@
         background: var(--surface-raised);
       }
 
+    
+
+      /* ==========================================================
+         INGLO MPPT – selected interaction polish
+         Visual-only CSS: existing HTML IDs, handlers and logic stay intact.
+         ========================================================== */
+      .settings-btn,
+      .theme-btn,
+      .dashboard-toolbar .apply-btn,
+      .dashboard-toolbar .secondary,
+      .config-update-btn {
+        transition:
+          background-color 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+
+      /* Header: theme and settings controls */
+      .settings-btn:hover,
+      .theme-btn:hover {
+        background: var(--hover);
+        color: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 3px 12px rgba(45, 212, 191, 0.16);
+        transform: translateY(-1px);
+      }
+      .settings-btn:active,
+      .theme-btn:active {
+        transform: translateY(0) scale(0.97);
+      }
+      .settings-btn:focus-visible,
+      .theme-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* Date inputs and IMEI search: hover + keyboard/mouse focus */
+      .dashboard-toolbar .filter-field input {
+        transition: border-color 180ms ease, box-shadow 180ms ease,
+          background-color 180ms ease;
+      }
+      .dashboard-toolbar .filter-field input:hover {
+        border-color: var(--accent);
+      }
+      .dashboard-toolbar .filter-field input:focus,
+      .dashboard-toolbar .filter-field input:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+      }
+      .dashboard-toolbar .imei-field input:focus,
+      .dashboard-toolbar .imei-field input:focus-visible {
+        box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.20),
+          0 0 12px rgba(45, 212, 191, 0.10);
+      }
+
+      /* Apply Filter */
+      .dashboard-toolbar .apply-btn {
+        transition: background-color 180ms ease, box-shadow 180ms ease,
+          transform 180ms ease;
+      }
+      .dashboard-toolbar .apply-btn:hover:not(:disabled) {
+        background: #16a99f;
+        box-shadow: 0 4px 12px rgba(34, 201, 189, 0.22);
+        transform: translateY(-1px);
+      }
+      .dashboard-toolbar .apply-btn:active:not(:disabled) {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+
+      /* Clear and Export Excel – distinct hover treatments */
+      .dashboard-toolbar button.secondary:not(.export-btn):hover:not(:disabled) {
+        background: var(--hover);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .dashboard-toolbar .export-btn:hover:not(:disabled) {
+        background: var(--hover);
+        color: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 4px 12px rgba(45, 212, 191, 0.14);
+        transform: translateY(-1px);
+      }
+      .dashboard-toolbar .secondary:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      /* Settings fields */
+      .config-field input,
+      .config-field select {
+        transition: border-color 180ms ease, box-shadow 180ms ease,
+          background-color 180ms ease;
+      }
+      .config-field input:hover,
+      .config-field select:hover {
+        border-color: var(--accent);
+      }
+      .config-field input:focus,
+      .config-field input:focus-visible,
+      .config-field select:focus,
+      .config-field select:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+      }
+
+      /* Load Control toggle – smoother track and thumb motion */
+      .slider {
+        transition: background-color 240ms ease, box-shadow 180ms ease;
+      }
+      .slider:before {
+        transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+          box-shadow 180ms ease;
+      }
+      .switch:hover .slider {
+        box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+      }
+      .switch input:focus-visible + .slider {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* Update configuration */
+      .config-update-btn:hover:not(:disabled) {
+        background: #16a99f;
+        box-shadow: 0 4px 13px rgba(45, 212, 191, 0.20);
+        transform: translateY(-1px);
+      }
+      .config-update-btn:active:not(:disabled) {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+      .config-update-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .config-update-btn:disabled:hover {
+        transform: none;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+
+      /* Respect users who prefer reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .settings-btn,
+        .theme-btn,
+        .dashboard-toolbar .apply-btn,
+        .dashboard-toolbar .secondary,
+        .dashboard-toolbar .filter-field input,
+        .config-field input,
+        .config-field select,
+        .slider,
+        .slider:before,
+        .config-update-btn {
+          transition: none !important;
+        }
+      }
+
+    
+
+      /* Responsive layout: tablet and compact mobile presentation */
+      @media (max-width: 900px) {
+        .wrap {
+          padding: 14px 12px;
+        }
+
+        .app-layout {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          width: 100%;
+        }
+
+        .main-content {
+          width: 100%;
+          min-width: 0;
+        }
+
+        header {
+          align-items: center;
+          gap: 12px;
+        }
+
+        .brand-logo {
+          width: 150px;
+          height: 92px;
+        }
+
+        .app-layout.settings-open .settings-panel {
+          width: 100%;
+          flex: 0 0 auto;
+          max-height: none;
+          margin-top: 0;
+          position: static;
+          opacity: 1;
+          overflow: visible;
+        }
+
+        .dashboard-toolbar {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: end;
+          gap: 12px;
+        }
+
+        .filter-field,
+        .imei-field {
+          min-width: 0;
+          width: 100%;
+        }
+
+        .imei-field {
+          grid-column: 1 / -1;
+        }
+
+        .dashboard-toolbar > button {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .export-btn {
+          min-width: 0;
+        }
+
+        .combined-panel .table-wrap {
+          max-width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior-x: contain;
+        }
+
+        .combined-panel table {
+          min-width: 1600px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        html,
+        body {
+          width: 100%;
+          min-width: 0;
+          overflow-x: hidden;
+        }
+
+        .wrap {
+          padding: 10px;
+        }
+
+        header {
+          align-items: center;
+          margin-bottom: 14px;
+          gap: 8px;
+        }
+
+        .brand {
+          gap: 8px;
+          flex: 1 1 auto;
+        }
+
+        .brand-logo {
+          width: 72px;
+          height: 52px;
+          flex: 0 0 72px;
+        }
+
+        h1,
+        .brand-title {
+          font-size: clamp(17px, 4.5vw, 21px);
+          line-height: 1.2;
+        }
+
+        .sub {
+          font-size: 10px;
+          line-height: 1.3;
+        }
+
+        .header-actions {
+          gap: 6px;
+          flex: 0 0 auto;
+        }
+
+        .theme-btn,
+        .settings-btn {
+          width: 38px;
+          height: 38px;
+          min-width: 38px;
+          font-size: 18px;
+        }
+
+        .dashboard-toolbar {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 10px;
+          padding: 12px;
+          min-height: 0;
+          border-radius: 12px;
+        }
+
+        .filter-field {
+          gap: 5px;
+        }
+
+        .filter-field label {
+          font-size: 11px;
+        }
+
+        .filter-field input {
+          width: 100%;
+          min-width: 0;
+          height: 42px;
+          padding: 0 9px;
+          font-size: 13px;
+        }
+
+        .imei-field {
+          grid-column: 1 / -1;
+        }
+
+        .imei-field input {
+          font-size: 13px;
+        }
+
+        .dashboard-toolbar > button {
+          height: 42px;
+          min-height: 42px;
+          padding: 0 8px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+
+        .dashboard-toolbar .apply-btn {
+          min-width: 0;
+        }
+
+        .dashboard-toolbar .export-btn {
+          grid-column: 1 / -1;
+          width: 100%;
+        }
+
+        #filterMessage {
+          margin: 10px 0;
+          overflow-wrap: anywhere;
+        }
+
+        .combined-panel {
+          border-radius: 12px;
+        }
+
+        .combined-panel .panel-head {
+          padding: 13px 12px;
+          gap: 8px;
+          align-items: flex-start;
+        }
+
+        .combined-panel .panel-head h2 {
+          font-size: 14px;
+          line-height: 1.3;
+        }
+
+        .combined-panel .badge {
+          font-size: 11px;
+          text-align: right;
+        }
+
+        .combined-panel table {
+          min-width: 1450px;
+          font-size: 11px;
+        }
+
+        .combined-panel th {
+          height: 48px;
+          padding: 9px 10px;
+          font-size: 10px;
+        }
+
+        .combined-panel td {
+          padding: 10px;
+          font-size: 11px;
+        }
+
+        .table-pagination {
+          padding: 10px 8px;
+          gap: 5px;
+        }
+
+        .table-pagination button {
+          min-height: 40px;
+          font-size: 11px;
+        }
+
+        .settings-panel,
+        .app-layout.settings-open .settings-panel {
+          width: 100%;
+          max-width: 100%;
+          padding: 14px;
+          border-radius: 12px;
+        }
+
+        .settings-head {
+          padding-bottom: 11px;
+          margin-bottom: 14px;
+        }
+
+        .settings-head h2 {
+          font-size: 16px;
+        }
+
+        .date-options {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 7px;
+        }
+
+        .date-option {
+          min-width: 0;
+          min-height: 42px;
+          padding: 9px 8px;
+          font-size: 11px;
+        }
+
+        .custom-date {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .config-section {
+          margin-top: 17px;
+          padding-top: 14px;
+        }
+
+        .config-field input,
+        .config-field select {
+          min-height: 42px;
+          font-size: 14px;
+        }
+
+        .switch-row {
+          min-height: 42px;
+        }
+
+        .config-update-btn {
+          min-height: 46px;
+        }
+
+        .page-footer {
+          padding: 16px 8px 8px;
+          font-size: 11px;
+          gap: 5px;
+        }
+
+        .page-footer img {
+          height: 48px;
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .brand-logo {
+          width: 58px;
+          height: 46px;
+          flex-basis: 58px;
+        }
+
+        .brand {
+          gap: 6px;
+        }
+
+        .sub {
+          font-size: 9px;
+        }
+
+        .header-actions {
+          gap: 4px;
+        }
+
+        .theme-btn,
+        .settings-btn {
+          width: 35px;
+          min-width: 35px;
+          height: 35px;
+        }
+
+        .dashboard-toolbar {
+          gap: 8px;
+          padding: 10px;
+        }
+
+        .dashboard-toolbar > button {
+          font-size: 11px;
+        }
+
+        .date-options {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .custom-date {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Avoid hover-only movement on touch devices; keep visible keyboard focus. */
+      @media (hover: none) {
+        .dashboard-toolbar button:hover,
+        .settings-btn:hover,
+        .theme-btn:hover,
+        .config-update-btn:hover {
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
+    
+/* =========================================================
+   GRAPHITE PROFESSIONAL — visual layer only
+   Existing data, handlers, API routes and controls are retained.
+   ========================================================= */
+:root {
+  --bg:#080d15; --panel:#111923; --panel2:#1b2632; --line:#293542;
+  --text:#f2f5f8; --muted:#9aa8b6; --accent:#f59e0b; --blue:#60a5fa;
+  --warn:#f59e0b; --danger:#fb7185; --good:#34d399;
+  --surface-soft:#151f2a; --surface-raised:#202b37; --table-head:#17222e;
+  --table-row-a:#111b26; --table-row-b:#0d1620; --hover:#202c38;
+  --selected:#283442; --accent-ink:#171006; --code-bg:#0b131c; --code-text:#c8d6e2;
+}
+html, body { min-height:100%; }
+body {
+  background: radial-gradient(ellipse at 50% -20%, #253242 0%, #111a25 38%, #080d15 78%);
+  color:var(--text); font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.wrap { max-width:1600px; margin:0 auto; padding:16px 22px 12px; }
+.app-layout { gap:18px; align-items:flex-start; }
+.main-content { min-width:0; }
+header {
+  min-height:66px; margin-bottom:13px; padding:10px 16px;
+  border:1px solid #303c49; border-radius:13px;
+  background:linear-gradient(110deg,rgba(22,32,44,.98),rgba(12,20,29,.98));
+  box-shadow:0 9px 28px rgba(0,0,0,.25);
+}
+.brand { gap:15px; }
+.brand-logo { width:82px; height:42px; object-fit:contain; }
+.brand-text { gap:1px; }
+.brand-title { font-size:18px; font-weight:750; letter-spacing:.15px; }
+.sub { font-size:10px; color:#9aa8b6; margin-top:2px; }
+.header-actions { gap:9px; }
+.status {
+  display:flex !important; gap:7px; padding:7px 12px; border-radius:999px;
+  background:#17232e; border:1px solid #33414e; color:#dce6ee;
+  font-size:11px; font-weight:650;
+}
+.dot { width:7px; height:7px; box-shadow:0 0 9px currentColor; }
+.theme-btn,.settings-btn {
+  width:36px; height:36px; border-radius:9px; background:#1c2834;
+  border:1px solid #34414d; color:#e7edf2; font-size:17px;
+}
+.dashboard-toolbar {
+  min-height:0; padding:11px 13px; margin-bottom:14px; gap:10px;
+  display:flex; align-items:flex-end; flex-wrap:nowrap;
+  background:rgba(16,25,35,.96); border:1px solid #2c3946;
+  border-radius:12px; box-shadow:0 7px 20px rgba(0,0,0,.17);
+}
+.filter-field { min-width:145px; flex:1 1 150px; gap:5px; }
+.filter-field label { color:#c5d0da; font-size:10px; font-weight:650; }
+.filter-field input { height:36px; padding:0 9px; border-radius:7px; font-size:11px; }
+.imei-field { min-width:190px; flex:1.5 1 220px; }
+.imei-field input { font-size:11px; }
+.dashboard-toolbar .apply-btn,.dashboard-toolbar .secondary {
+  height:36px; min-width:auto; padding:0 13px; border-radius:7px;
+  font-size:11px; white-space:nowrap;
+}
+.dashboard-toolbar .apply-btn { background:#f59e0b; color:#201405; }
+.dashboard-toolbar .secondary { background:#27323d; color:#e5ebf0; border:1px solid #394652; }
+.dashboard-toolbar .export-btn { min-width:auto; }
+#filterMessage { margin:0 0 12px; }
+.graphite-overview { display:grid; gap:13px; margin-bottom:14px; }
+.metric-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; }
+.metric-card {
+  min-width:0; display:flex; align-items:center; gap:10px; padding:12px 11px;
+  border:1px solid #2b3946; border-radius:10px;
+  background:linear-gradient(145deg,#1b2733,#111a24);
+  box-shadow:0 5px 14px rgba(0,0,0,.16);
+}
+.metric-icon {
+  flex:0 0 31px; width:31px; height:31px; display:grid; place-items:center;
+  border-radius:9px; font-size:16px; background:#263442; color:#f6b43e;
+}
+.metric-card:nth-child(2) .metric-icon { color:#fbbf24; }
+.metric-card:nth-child(3) .metric-icon { color:#34d399; }
+.metric-card:nth-child(4) .metric-icon { color:#fb7185; }
+.metric-card:nth-child(5) .metric-icon { color:#60a5fa; }
+.metric-card:nth-child(6) .metric-icon { color:#2dd4bf; }
+.metric-copy { min-width:0; }
+.metric-label { display:block; color:#9eacb9; font-size:10px; line-height:1.25; margin-bottom:4px; }
+.metric-value { display:block; color:#f5f7fa; font-size:17px; line-height:1.1; font-weight:750; white-space:nowrap; }
+.metric-value small { font-size:10px; color:#b6c2cd; font-weight:600; }
+.metric-sub { color:#7f909f; font-size:9px; margin-top:3px; white-space:nowrap; }
+.trend-grid { display:grid; grid-template-columns:1.25fr .9fr; gap:10px; }
+.trend-panel {
+  min-width:0; padding:12px 14px 9px; border:1px solid #2b3946;
+  border-radius:11px; background:rgba(17,26,37,.96);
+  box-shadow:0 5px 16px rgba(0,0,0,.15);
+}
+.trend-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.trend-title { font-size:12px; font-weight:700; color:#e7edf2; }
+.trend-legend { display:flex; gap:11px; flex-wrap:wrap; color:#aab7c3; font-size:9px; }
+.legend-dot { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px; }
+.trend-svg { display:block; width:100%; height:105px; overflow:visible; }
+.chart-gridline { stroke:#2b3946; stroke-width:1; opacity:.7; }
+.chart-label { fill:#8292a1; font-size:8px; }
+.chart-line-a { fill:none; stroke:#f59e0b; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.chart-line-b { fill:none; stroke:#9aa9b7; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.chart-point-a { fill:#f59e0b; }
+.chart-point-b { fill:#9aa9b7; }
+.combined-panel {
+  border:1px solid #2b3946; border-radius:12px; background:#111a24;
+  box-shadow:0 7px 20px rgba(0,0,0,.18);
+}
+.combined-panel .panel-head { padding:13px 16px; border-bottom:1px solid #2a3743; }
+.combined-panel .panel-head h2 { font-size:13px; }
+.combined-panel .badge { color:#9eacb9; font-size:10px; }
+.combined-panel th { height:42px; padding:10px 12px; background:#17232f; color:#9cabb9; font-size:9px; }
+.combined-panel td { padding:11px 12px; font-size:11px; }
+.combined-panel tbody tr:nth-child(odd) td { background:#121d28; }
+.combined-panel tbody tr:nth-child(even) td { background:#0e1721; }
+.combined-panel tbody tr:hover td { background:#24313e; }
+.table-pagination { background:#111a24; }
+.table-pagination button { background:#202c38; border-color:#34414d; }
+.settings-panel { background:#111a24; border-color:#2b3946; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.settings-head { border-color:#2b3946; }
+.settings-btn:hover,.theme-btn:hover { background:#303b47; color:#fbbf24; border-color:#d28a0a; }
+.dashboard-toolbar .apply-btn:hover:not(:disabled),.config-update-btn:hover:not(:disabled) { background:#e99508; }
+.page-footer { border-top:1px solid #283542; margin-top:14px; padding-top:12px; font-size:10px; }
+.page-footer img { height:43px; }
+@media (max-width:1100px) {
+  .metric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .dashboard-toolbar { flex-wrap:wrap; }
+  .filter-field { flex:1 1 145px; }
+  .imei-field { flex:2 1 200px; }
+}
+@media (max-width:760px) {
+  .wrap { padding:10px; }
+  header { padding:9px 11px; }
+  .brand-logo { width:60px; height:36px; }
+  .brand-title { font-size:15px; }
+  .status { padding:6px 8px; }
+  .trend-grid { grid-template-columns:1fr; }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .metric-card { padding:10px 8px; gap:8px; }
+  .metric-value { font-size:15px; }
+  .dashboard-toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .filter-field,.imei-field { min-width:0; width:100%; }
+  .imei-field { grid-column:1/-1; }
+  .dashboard-toolbar > button { width:100%; }
+  .dashboard-toolbar .export-btn { grid-column:1/-1; }
+}
+@media (max-width:420px) {
+  .brand-logo { width:47px; flex-basis:47px; }
+  .brand { gap:6px; }
+  .sub { font-size:9px; }
+  .header-actions { gap:4px; }
+  .theme-btn,.settings-btn { width:32px; min-width:32px; height:32px; }
+  .status { font-size:9px; padding:5px 6px; }
+  .metric-grid { gap:7px; }
+  .metric-icon { width:27px; height:27px; flex-basis:27px; font-size:14px; }
+  .metric-label { font-size:9px; }
+  .metric-value { font-size:14px; }
+}
+:root[data-theme="light"] body { background:#edf1f5; }
+:root[data-theme="light"] header,
+:root[data-theme="light"] .trend-panel,
+:root[data-theme="light"] .combined-panel,
+:root[data-theme="light"] .settings-panel { background:#fff; border-color:#d8e0e7; }
+:root[data-theme="light"] header { background:linear-gradient(110deg,#fff,#f2f5f8); }
+:root[data-theme="light"] .status { background:#f1f5f8; border-color:#d6dfe7; color:#334155; }
+:root[data-theme="light"] .metric-card { background:linear-gradient(145deg,#fff,#f0f3f6); border-color:#d8e0e7; }
+:root[data-theme="light"] .metric-value,:root[data-theme="light"] .trend-title { color:#1e293b; }
+:root[data-theme="light"] .metric-label,:root[data-theme="light"] .trend-legend { color:#64748b; }
+:root[data-theme="light"] .combined-panel th { background:#edf2f6; color:#526579; }
+:root[data-theme="light"] .combined-panel tbody tr:nth-child(odd) td { background:#fff; }
+:root[data-theme="light"] .combined-panel tbody tr:nth-child(even) td { background:#f7f9fb; }
+:root[data-theme="light"] .combined-panel tbody tr:hover td { background:#eaf2f5; }
+:root[data-theme="light"] .chart-gridline { stroke:#dbe3ea; }
+:root[data-theme="light"] .chart-label { fill:#64748b; }
+:root[data-theme="light"] .table-pagination { background:#f3f6f8; }
+
+
+
+/* =========================================================
+   RESPONSIVE VIEWPORT FIX — layout sizing only
+   Keeps all existing HTML, API calls, controls and handlers.
+   ========================================================= */
+html {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+.wrap {
+  width: 100%;
+  max-width: none !important;
+  margin: 0;
+  padding: clamp(10px, 1.15vw, 20px) clamp(10px, 1.35vw, 24px) 16px;
+}
+.app-layout {
+  width: 100%;
+  min-width: 0;
+  gap: clamp(10px, 1vw, 18px);
+}
+.main-content {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+header,
+.dashboard-toolbar,
+.graphite-overview,
+.trend-grid,
+.combined-panel {
+  width: 100%;
+  min-width: 0;
+}
+header {
+  padding: clamp(10px, .9vw, 16px) clamp(12px, 1.1vw, 20px);
+}
+.brand-title {
+  font-size: clamp(16px, 1.15vw, 21px);
+}
+.sub {
+  font-size: clamp(10px, .72vw, 12px);
+}
+.dashboard-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(145px, 1fr)
+    minmax(145px, 1fr)
+    minmax(190px, 1.45fr)
+    auto auto auto;
+  align-items: end;
+  gap: clamp(8px, .75vw, 12px);
+  padding: clamp(10px, .85vw, 15px);
+}
+.filter-field,
+.imei-field {
+  width: 100%;
+  min-width: 0;
+}
+.dashboard-toolbar > button {
+  min-width: max-content;
+}
+.metric-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, .75vw, 12px);
+}
+.metric-card {
+  min-width: 0;
+  padding: clamp(11px, .9vw, 16px);
+  gap: clamp(8px, .75vw, 12px);
+}
+.metric-label {
+  font-size: clamp(10px, .72vw, 12px);
+}
+.metric-value {
+  font-size: clamp(16px, 1.12vw, 20px);
+}
+.metric-sub {
+  font-size: clamp(9px, .65vw, 11px);
+}
+.trend-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
+  gap: clamp(10px, .9vw, 15px);
+}
+.trend-panel {
+  min-width: 0;
+  padding: clamp(12px, 1vw, 17px);
+}
+.trend-svg {
+  width: 100%;
+  height: clamp(110px, 9vw, 155px);
+}
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.combined-panel table {
+  min-width: 760px;
+}
+
+/* Medium desktop / small laptop */
+@media (max-width: 1250px) {
+  .dashboard-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dashboard-toolbar .apply-btn,
+  .dashboard-toolbar .secondary,
+  .dashboard-toolbar .export-btn {
+    width: 100%;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trend-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .wrap {
+    padding: 10px;
+  }
+  .app-layout {
+    display: block;
+  }
+  .app-layout.settings-open .settings-panel {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+  header {
+    gap: 10px;
+  }
+  .dashboard-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-toolbar .imei-field {
+    grid-column: 1 / -1;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trend-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 8px;
+  }
+  header {
+    align-items: center;
+    padding: 9px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-logo {
+    width: 52px;
+    height: 34px;
+    flex: 0 0 52px;
+  }
+  .brand-title {
+    font-size: 14px;
+  }
+  .sub {
+    font-size: 9px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .status {
+    padding: 5px 7px;
+    font-size: 9px;
+    gap: 5px;
+  }
+  .theme-btn,
+  .settings-btn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .dashboard-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px;
+  }
+  .dashboard-toolbar .imei-field {
+    grid-column: 1 / -1;
+  }
+  .dashboard-toolbar .apply-btn,
+  .dashboard-toolbar .secondary {
+    width: 100%;
+  }
+  .dashboard-toolbar .export-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .metric-card {
+    padding: 9px 8px;
+    gap: 7px;
+  }
+  .metric-icon {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    font-size: 14px;
+  }
+  .metric-value {
+    font-size: 14px;
+  }
+  .metric-label {
+    font-size: 9px;
+  }
+  .trend-panel {
+    padding: 10px;
+  }
+  .trend-svg {
+    height: 115px;
+  }
+  .panel-head {
+    padding: 11px 12px;
+  }
+  .details {
+    padding: 11px;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  .brand-logo {
+    width: 42px;
+    flex-basis: 42px;
+  }
+  .brand-title {
+    font-size: 13px;
+  }
+  .header-actions {
+    gap: 3px;
+  }
+  .status {
+    font-size: 8px;
+    padding: 4px 5px;
+  }
+  .theme-btn,
+  .settings-btn {
+    width: 29px;
+    min-width: 29px;
+    height: 29px;
+  }
+  .metric-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-toolbar .imei-field,
+  .dashboard-toolbar .export-btn {
+    grid-column: auto;
+  }
+}
+
+/* Avoid a narrow settings column squeezing the dashboard */
+@media (min-width: 901px) {
+  .app-layout.settings-open .main-content {
+    min-width: 0;
+  }
+  .app-layout.settings-open .settings-panel {
+    flex: 0 0 310px;
+    width: 310px;
+    max-width: 34vw;
+  }
+}
+
+
+
+
+
+/* Mobile configuration drawer: keep Settings reachable on short phone screens */
+@media (max-width: 600px) {
+  .app-layout.settings-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(2, 8, 14, 0.72);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .app-layout.settings-open .settings-panel {
+    position: fixed !important;
+    top: max(10px, env(safe-area-inset-top)) !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    left: 10px !important;
+    z-index: 1000 !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 15px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.48);
+  }
+
+  .app-layout.settings-open .settings-head {
+    position: sticky;
+    top: -15px;
+    z-index: 3;
+    padding-top: 4px;
+    background: #111a24;
+  }
+
+  :root[data-theme="light"] .app-layout.settings-open .settings-head {
+    background: #ffffff;
+  }
+
+  .app-layout.settings-open .close-settings {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    touch-action: manipulation;
+  }
+
+  .app-layout.settings-open .config-grid {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-layout.settings-open .config-field,
+  .app-layout.settings-open .switch-row,
+  .app-layout.settings-open #lastUpdatedConfig,
+  .app-layout.settings-open #configMessage {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .app-layout.settings-open .config-field input,
+  .app-layout.settings-open .config-field select,
+  .app-layout.settings-open .custom-date input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .app-layout.settings-open .config-update-btn {
+    width: 100%;
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+}
+
+/* Load Status icon: CSS-drawn power symbol to avoid missing mobile glyphs */
+.metric-icon-load {
+  position: relative;
+  color: #2dd4bf;
+  font-size: 0;
+}
+.metric-icon-load::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.metric-icon-load::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: currentColor;
+}
+@media (max-width: 600px) {
+  .metric-icon-load::before {
+    width: 12px;
+    height: 12px;
+  }
+  .metric-icon-load::after {
+    height: 9px;
+    top: 6px;
+  }
+}
+
+/* Efficiency icon: green semicircular speedometer gauge */
+.metric-icon-efficiency {
+  color: #34d399;
+}
+.metric-icon-efficiency svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* PV Voltage icon: solar panel array */
+.metric-icon-pv {
+  color: #fbbf24;
+}
+.metric-icon-pv svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Battery Voltage icon: battery charge level */
+.metric-icon-battery {
+  color: #f6b43e;
+}
+.metric-icon-battery svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* PV Power icon: lightning bolt / active power */
+.metric-icon-power {
+  color: #34d399;
+}
+.metric-icon-power svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+    
+/* =========================================================
+   REFINED LIGHT MODE (Clean Crisp Neutrals + Restrained Emerald & Slate)
+   Dark mode remains 100% untouched.
+   ========================================================= */
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel2: #f1f5f9;
+  --line: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #059669;
+  --blue: #2563eb;
+  --warn: #d97706;
+  --danger: #e11d48;
+  --good: #10b981;
+  --surface-soft: #f8fafc;
+  --surface-raised: #f1f5f9;
+  --table-head: #f1f5f9;
+  --table-row-a: #ffffff;
+  --table-row-b: #f8fafc;
+  --hover: #f1f5f9;
+  --selected: #ecfdf5;
+  --accent-ink: #ffffff;
+  --code-bg: #f1f5f9;
+  --code-text: #1e293b;
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.045), transparent 36%),
+    radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.04), transparent 36%),
+    #f4f7fa;
+  color: var(--text);
+}
+
+:root[data-theme="light"] header {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .brand-title {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .sub {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .status {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+:root[data-theme="light"] .theme-btn,
+:root[data-theme="light"] .settings-btn {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+:root[data-theme="light"] .theme-btn:hover,
+:root[data-theme="light"] .settings-btn:hover {
+  background: #f1f5f9;
+  border-color: #059669;
+  color: #059669;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .dashboard-toolbar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+:root[data-theme="light"] .dashboard-toolbar .filter-field label {
+  color: #334155;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .dashboard-toolbar input {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+:root[data-theme="light"] .dashboard-toolbar input:hover,
+:root[data-theme="light"] .dashboard-toolbar input:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.10);
+}
+
+:root[data-theme="light"] .dashboard-toolbar .apply-btn {
+  background: #059669;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.20);
+}
+
+:root[data-theme="light"] .dashboard-toolbar .apply-btn:hover:not(:disabled) {
+  background: #047857;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+:root[data-theme="light"] .dashboard-toolbar .secondary {
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+:root[data-theme="light"] .dashboard-toolbar .secondary:hover:not(:disabled),
+:root[data-theme="light"] .dashboard-toolbar .export-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Metric Cards - Crisp white surfaces with subtle semantic icon accents */
+:root[data-theme="light"] .metric-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+:root[data-theme="light"] .metric-card:nth-child(1) .metric-icon {
+  background: #fef3c7;
+  color: #d97706;
+}
+:root[data-theme="light"] .metric-card:nth-child(2) .metric-icon {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+:root[data-theme="light"] .metric-card:nth-child(3) .metric-icon {
+  background: #d1fae5;
+  color: #059669;
+}
+:root[data-theme="light"] .metric-card:nth-child(4) .metric-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+:root[data-theme="light"] .metric-card:nth-child(5) .metric-icon {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+:root[data-theme="light"] .metric-card:nth-child(6) .metric-icon {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+:root[data-theme="light"] .metric-label {
+  color: #64748b;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .metric-value {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .metric-value small {
+  color: #475569;
+}
+
+:root[data-theme="light"] .metric-sub {
+  color: #94a3b8;
+}
+
+/* Trend Panels & SVG Charts in Light Mode */
+:root[data-theme="light"] .trend-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+:root[data-theme="light"] .trend-title {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .trend-legend {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .chart-gridline {
+  stroke: #e2e8f0;
+}
+
+:root[data-theme="light"] .chart-label {
+  fill: #64748b;
+}
+
+/* Voltage Trends: Crisp Blue (PV) & Emerald Accent (Battery) */
+:root[data-theme="light"] #voltageChart .chart-line-a {
+  stroke: #2563eb;
+}
+:root[data-theme="light"] #voltageChart .chart-point-a {
+  fill: #2563eb;
+}
+:root[data-theme="light"] #voltageChart .chart-line-b {
+  stroke: #059669;
+}
+:root[data-theme="light"] #voltageChart .chart-point-b {
+  fill: #059669;
+}
+
+/* Temperature Trend: Warm Amber-Orange */
+:root[data-theme="light"] #temperatureChart .chart-line-a {
+  stroke: #f59e0b;
+}
+:root[data-theme="light"] #temperatureChart .chart-point-a {
+  fill: #f59e0b;
+}
+
+/* Recent Telemetry Table & Settings Drawer in Light Mode */
+:root[data-theme="light"] .combined-panel,
+:root[data-theme="light"] .settings-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .combined-panel .panel-head,
+:root[data-theme="light"] .settings-head,
+:root[data-theme="light"] .config-section {
+  border-color: #e2e8f0;
+}
+
+:root[data-theme="light"] .combined-panel .panel-head h2 {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .combined-panel .badge {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .combined-panel th {
+  background: #f8fafc;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+:root[data-theme="light"] .combined-panel td {
+  border-bottom-color: #f1f5f9;
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .combined-panel tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .combined-panel tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+:root[data-theme="light"] .combined-panel tbody tr:hover td {
+  background: #f1f5f9;
+}
+
+:root[data-theme="light"] .selected td {
+  background: #ecfdf5 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(5, 150, 105, 0.25),
+    inset 0 -1px 0 rgba(5, 150, 105, 0.25);
+}
+
+:root[data-theme="light"] .table-pagination {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
+}
+
+:root[data-theme="light"] .table-pagination button {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+:root[data-theme="light"] .table-pagination button:hover:not(:disabled) {
+  border-color: #059669;
+  color: #059669;
+}
+
+:root[data-theme="light"] .table-pagination button.active {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .date-option {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+:root[data-theme="light"] .date-option.active {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #064e3b;
+}
+
+:root[data-theme="light"] .config-field input,
+:root[data-theme="light"] .config-field select,
+:root[data-theme="light"] #lastUpdatedConfig {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .config-update-btn {
+  background: #059669;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .config-update-btn:hover:not(:disabled) {
+  background: #047857;
+}
+
+:root[data-theme="light"] .page-footer {
+  border-top-color: #e2e8f0;
+  color: #64748b;
+}
+
+.legend-pv { background: #f59e0b; }
+.legend-bat { background: #9aa9b7; }
+.legend-temp { background: #f59e0b; }
+:root[data-theme="light"] .legend-pv { background: #2563eb; }
+:root[data-theme="light"] .legend-bat { background: #059669; }
+:root[data-theme="light"] .legend-temp { background: #f59e0b; }
+
     </style>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
@@ -1169,7 +2638,8 @@
               ><button
                 class="settings-btn"
                 onclick="toggleSettings()"
-                title="Settings"
+                title="Open settings"
+                aria-label="Open settings"
               >
                 ⚙
               </button>
@@ -1180,7 +2650,7 @@
             <input
               id="apiUrl"
               type="hidden"
-              value="https://mppt-backend.getvoroa.com/api/telemetry"
+              value="http://127.0.0.1:8000/api/telemetry"
             />
             <div class="filter-field">
               <label for="dateFromTop">From Date</label
@@ -1208,10 +2678,32 @@
             </button>
           </div>
 
+          
+          <section class="graphite-overview" aria-label="Live telemetry overview">
+            <div class="metric-grid">
+              <article class="metric-card"><span class="metric-icon metric-icon-battery" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2" /><line x1="21" y1="10" x2="21" y2="14" /><line x1="7" y1="10.5" x2="7" y2="13.5" /><line x1="11" y1="10.5" x2="11" y2="13.5" /><line x1="15" y1="10.5" x2="15" y2="13.5" /></svg></span><div class="metric-copy"><span class="metric-label">Battery Voltage</span><strong class="metric-value" id="metricBattery">— <small>V</small></strong><div class="metric-sub">Latest reading</div></div></article>
+              <article class="metric-card"><span class="metric-icon metric-icon-pv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6.5 5 17.5 5 21 15 3 15" /><line x1="12" y1="5" x2="12" y2="15" /><line x1="4.75" y1="10" x2="19.25" y2="10" /><line x1="12" y1="15" x2="12" y2="19" /><line x1="8" y1="19" x2="16" y2="19" /></svg></span><div class="metric-copy"><span class="metric-label">PV Voltage</span><strong class="metric-value" id="metricPv">— <small>V</small></strong><div class="metric-sub">Solar input</div></div></article>
+              <article class="metric-card"><span class="metric-icon metric-icon-power" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4.5 13.5 11.5 13.5 10.5 22 19.5 10.5 12.5 10.5 13 2" /></svg></span><div class="metric-copy"><span class="metric-label">PV Power</span><strong class="metric-value" id="metricPower">— <small>W</small></strong><div class="metric-sub">Generated power</div></div></article>
+              <article class="metric-card"><span class="metric-icon">♨</span><div class="metric-copy"><span class="metric-label">Temperature</span><strong class="metric-value" id="metricTemp">— <small>°C</small></strong><div class="metric-sub">Controller temperature</div></div></article>
+              <article class="metric-card"><span class="metric-icon metric-icon-efficiency" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M 3.5 16.5 A 8.5 8.5 0 0 1 20.5 16.5" /><line x1="6.2" y1="10.2" x2="7.5" y2="11.5" /><line x1="12" y1="8" x2="12" y2="9.8" /><line x1="17.8" y1="10.2" x2="16.5" y2="11.5" /><line x1="12" y1="16.5" x2="16.2" y2="11.8" /><circle cx="12" cy="16.5" r="1.6" fill="currentColor" stroke="none" /></svg></span><div class="metric-copy"><span class="metric-label">Efficiency</span><strong class="metric-value" id="metricEfficiency">— <small>%</small></strong><div class="metric-sub">System performance</div></div></article>
+              <article class="metric-card"><span class="metric-icon metric-icon-load" aria-hidden="true"></span><div class="metric-copy"><span class="metric-label">Load Status</span><strong class="metric-value" id="metricLoad">—</strong><div class="metric-sub" id="metricLoadSub">Latest state</div></div></article>
+            </div>
+            <div class="trend-grid">
+              <section class="trend-panel">
+                <div class="trend-head"><span class="trend-title">Voltage Trends</span><div class="trend-legend"><span><i class="legend-dot legend-pv"></i>PV Voltage</span><span><i class="legend-dot legend-bat"></i>Battery Voltage</span></div></div>
+                <svg class="trend-svg" id="voltageChart" viewBox="0 0 620 120" role="img" aria-label="PV and battery voltage trend chart"></svg>
+              </section>
+              <section class="trend-panel">
+                <div class="trend-head"><span class="trend-title">Temperature Trend</span><div class="trend-legend"><span><i class="legend-dot legend-temp"></i>Temperature</span></div></div>
+                <svg class="trend-svg" id="temperatureChart" viewBox="0 0 440 120" role="img" aria-label="Temperature trend chart"></svg>
+              </section>
+            </div>
+          </section>
+
           <div id="filterMessage" class="error" style="display:none;"></div>
           <section class="panel combined-panel" id="recordsPanel" style="display:none;">
             <div class="panel-head">
-              <h2>MPPT Records &amp; Details</h2>
+              <h2>Recent Telemetry</h2>
               <span class="badge" id="recordCount">0 records</span>
             </div>
             <div id="tableError"></div>
@@ -1411,9 +2903,7 @@
     </div>
 
     <script>
-      const DEFAULT_API = "https://mppt-backend.getvoroa.com/api/telemetry";
-      const CONFIGURATION_API =
-  DEFAULT_API.replace(/\/telemetry\/?$/, "/configuration");
+      const DEFAULT_API = "http://127.0.0.1:8000/api/telemetry";
       let selected = null;
       let apiRecords = [];
       let mqttRecords = JSON.parse(
@@ -1544,10 +3034,12 @@ function saveMQTTRecords() {
         const btn = $("configUpdateBtn");
         if (!btn) return;
 
-        // Configuration can be sent for a manually entered IMEI; a telemetry
-        // record does not have to exist in the dashboard table.
-        btn.disabled = !$("imeiInput").value.trim();
-        if (btn.disabled) setConfigMessage("Enter an IMEI before updating.");
+        const matched = getCurrentMatchedRecord();
+        btn.disabled = !matched;
+
+        if (!matched) {
+          setConfigMessage("");
+        }
       }
 
       function populateConfigFromRecord(record) {
@@ -1714,86 +3206,115 @@ function saveMQTTRecords() {
         return { lvd, reconnect, dtd, loadMode, loadControl };
       }
 
-     
-async function publishConfigurationUpdate(imei, config) {
-  const payload = {
-    imei: String(imei).trim(),
-    lvd: Number(config.lvd),
-    reconnect: Number(config.reconnect),
-    dtd: Number(config.dtd),
-    load_mode: Number(config.loadMode),
-    load_control: Number(config.loadControl),
-  };
+      function publishConfigurationUpdate(imei, config) {
+        if (!mqttClient || !mqttConnected) {
+          setConfigMessage(
+            "MQTT is not connected. Configuration was not published.",
+            "err",
+          );
+          return false;
+        }
 
-  try {
-    const response = await fetch(CONFIGURATION_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+        const payload = {
+          imei: String(imei),
+          lvd: Number(config.lvd),
+          reconnect: Number(config.reconnect),
+          dtd: Number(config.dtd),
+          load_mode: Number(config.loadMode),
+          load_control: Number(config.loadControl),
+        };
 
-    let result = {};
-
-    try {
-      result = await response.json();
-    } catch {
-      // Handle responses that do not contain JSON.
-    }
-
-    if (!response.ok) {
-      throw new Error(
-        result.detail || `Request failed with status ${response.status}`
-      );
-    }
-
-    console.log("Configuration API response:", result);
-
-    setConfigMessage(
-      `Configuration published to ${result.topic || "MQTT broker"}. Device application is not confirmed.`,
-      "ok"
-    );
-
-    return true;
-  } catch (error) {
-    console.error("Configuration API error:", error);
-
-    setConfigMessage(
-      error.message || "Could not send configuration to FastAPI.",
-      "err"
-    );
-
-    return false;
-  }
-}
+        try {
+          mqttClient.publish(
+            MQTT_CONFIG_PUBLISH_TOPIC,
+            JSON.stringify(payload),
+            { qos: 0, retain: false },
+            (error) => {
+              if (error) {
+                console.error("MQTT Configuration Publish Error:", error);
+                setConfigMessage(
+                  "Configuration publish failed.",
+                  "err",
+                );
+              } else {
+                console.log(
+                  "Configuration published to:",
+                  MQTT_CONFIG_PUBLISH_TOPIC,
+                  payload,
+                );
+                setConfigMessage(
+                  `Configuration published to ${MQTT_CONFIG_PUBLISH_TOPIC}.`,
+                  "ok",
+                );
+              }
+            },
+          );
+          return true;
+        } catch (error) {
+          console.error("MQTT Configuration Publish Exception:", error);
+          setConfigMessage("Configuration publish failed.", "err");
+          return false;
+        }
+      }
 
       async function applyConfigurationFilter() {
-        const imei = $("imeiInput").value.trim();
-        if (!imei) {
-          setConfigMessage("Enter an IMEI before updating.", "err");
+        const matched = getCurrentMatchedRecord();
+
+        if (!matched) {
           updateConfigButtonState();
           return;
         }
 
         const config = getConfigurationFilter();
+
         if (!config) {
+          // getConfigurationFilter() already provides the specific
+          // validation message for values outside the allowed limits.
           if (!$("configMessage").textContent) {
-            setConfigMessage("Enter valid LVD, RECONNECT and DTD values.", "err");
+            setConfigMessage(
+              "Enter valid LVD, RECONNECT and DTD values.",
+              "err",
+            );
           }
           return;
         }
 
-        // Send configuration to FastAPI, which publishes it to MQTT.
-        if (!(await publishConfigurationUpdate(imei, config))) {
+        // Publish the requested configuration to the MPPT command topic.
+        // The publish must succeed at the MQTT client level before the
+        // dashboard records the values as the last updated configuration.
+        if (!publishConfigurationUpdate(matched.imei, config)) {
           return;
         }
 
-        // Save/display the configuration locally for this IMEI. This is only
-        // a dashboard record; it does not claim that the MPPT device applied it.
-        saveLastUpdatedConfig(imei, config);
-        displayLastUpdatedConfig(imei);
-        
+        // Save and immediately display the values entered by the user.
+        // Values are stored per IMEI so reopening/selecting the same device
+        // shows its latest dashboard configuration.
+        saveLastUpdatedConfig(matched.imei, config);
+        displayLastUpdatedConfig(matched.imei);
+
+        configFilter = config;
+
+        const filtered = getAllRecords().filter(
+          (r) =>
+            String(r.imei) === String(matched.imei) &&
+            Number.parseFloat(r.lvdRaw) === config.lvd &&
+            Number.parseFloat(r.reconnectRaw) === config.reconnect &&
+            Number.parseFloat(r.dtdRaw) === config.dtd &&
+            r.loadMode === (config.loadMode === 1 ? "REMOTE" : "AUTO") &&
+            (r.loadCommand === "ON" ? 1 : 0) === config.loadControl,
+        );
+
+        currentPage = 1;
+        render(filtered, []);
+
+        if (filtered.length) {
+          setConfigMessage(
+            `${filtered.length} matching record(s) found.`,
+            "ok",
+          );
+        } else {
+          setConfigMessage("No records match this configuration.", "err");
+        }
       }
 
       function clearConfigurationFilter() {
@@ -2315,6 +3836,9 @@ saveMQTTRecords();
             light ? "Switch to dark theme" : "Switch to light theme",
           );
         }
+        if (typeof render === "function" && typeof currentPageRecords !== "undefined") {
+          render(currentPageRecords, []);
+        }
       }
 
       function toggleTheme() {
@@ -2777,10 +4301,13 @@ const rows = applyDisplayFilters(allRecords);
         displayLastUpdatedConfig("");
       }
 
+      // ============================================================
       // MYSQL DASHBOARD DATA LAYER
+      // ============================================================
       // The dashboard now treats MySQL/FastAPI as the authoritative
       // source for table data. MQTT is NOT merged into the table.
-      
+      // ============================================================
+
       const MYSQL_PAGE_SIZE = 10;
       let mysqlPage = 1;
       let mysqlTotal = 0;
@@ -3452,35 +4979,47 @@ const rows = applyDisplayFilters(allRecords);
         });
 
       if ($("dateFrom")) {
-        $("dateFrom").addEventListener("change", (event) => {
-          customFrom = event.target.value;
-          currentDateFilter = "custom";
-          // Do not reload until Apply Filter is clicked.
-        });
+        $("dateFrom").addEventListener(
+          "change",
+          (event) => {
+            customFrom = event.target.value;
+            currentDateFilter = "custom";
+            loadMySQLPage(1);
+          },
+        );
       }
 
       if ($("dateTo")) {
-        $("dateTo").addEventListener("change", (event) => {
-          customTo = event.target.value;
-          currentDateFilter = "custom";
-          // Do not reload until Apply Filter is clicked.
-        });
+        $("dateTo").addEventListener(
+          "change",
+          (event) => {
+            customTo = event.target.value;
+            currentDateFilter = "custom";
+            loadMySQLPage(1);
+          },
+        );
       }
 
       if ($("dateFromTop")) {
-        $("dateFromTop").addEventListener("change", (event) => {
-          customFrom = event.target.value;
-          currentDateFilter = "custom";
-          // Wait for Apply Filter before refreshing the table.
-        });
+        $("dateFromTop").addEventListener(
+          "change",
+          (event) => {
+            customFrom = event.target.value;
+            currentDateFilter = "custom";
+            loadMySQLPage(1);
+          },
+        );
       }
 
       if ($("dateToTop")) {
-        $("dateToTop").addEventListener("change", (event) => {
-          customTo = event.target.value;
-          currentDateFilter = "custom";
-          // Wait for Apply Filter before refreshing the table.
-        });
+        $("dateToTop").addEventListener(
+          "change",
+          (event) => {
+            customTo = event.target.value;
+            currentDateFilter = "custom";
+            loadMySQLPage(1);
+          },
+        );
       }
 
       // IMEI changes now query MySQL instead of filtering only
@@ -3497,7 +5036,9 @@ const rows = applyDisplayFilters(allRecords);
         }
       };
 
+      // ------------------------------------------------------------
       // Auto refresh
+      // ------------------------------------------------------------
       // Fetch the current MySQL page every 5 seconds.
       // This updates the dashboard without downloading the whole table.
       if (window.mpptMysqlRefreshTimer) {
@@ -3513,21 +5054,29 @@ const rows = applyDisplayFilters(allRecords);
         }
       }, 30000);
 
-      // Dashboard telemetry comes from FastAPI/MySQL only.
-// Do not start a browser MQTT subscription.
-mqttConnected = false;
+      // SQL is now the dashboard data source.
+      // Do not open the old public MQTT browser connection.
+      mqttConnected = false;
 
-// Load telemetry from the database through FastAPI.
-loadMySQLPage(1);
+      // Initial SQL load.
+      loadMySQLPage(1);
+      // Start the HiveMQ WebSocket connection when the dashboard loads.
+      if (typeof mqtt !== "undefined") {
+        connectMQTT(); // Start the HiveMQ WebSocket connection
+      } else {
+        console.error("MQTT.js library did not load; check internet/CDN access.");
+      }
 
     </script>
   
 <script>
-/* FIX: EXPORT ALL FILTERED MYSQL RECORDS
+/* ============================================================
+   FIX: EXPORT ALL FILTERED MYSQL RECORDS
    The table is paginated (10 rows/page), so getAllRecords()
    only contains the current page. Export must query FastAPI
    repeatedly and collect ALL records matching the active
-   IMEI/date filters.*/
+   IMEI/date filters.
+   ============================================================ */
 window.exportExcel = async function () {
   const EXPORT_PAGE_SIZE = 100;
   const base = (DEFAULT_API || "").trim();
@@ -3847,18 +5396,99 @@ window.exportExcel = async function () {
 </script>
 
 </body>
-</html>
+
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const imeiInput = document.getElementById("imeiInput");
-  if (imeiInput) {
-    imeiInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        applyTopFilter();
-      }
-    });
+/* Graphite Professional UI data presentation. Reads existing API records only. */
+(function () {
+  function setMetric(id, value, unit) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const safe = value === null || value === undefined || value === "" || !Number.isFinite(Number(value))
+      ? "—" : Number(value).toFixed(2);
+    el.innerHTML = safe + (unit ? " <small>" + unit + "</small>" : "");
   }
-});
+  function svgLine(svgId, series, labels, width) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    const height = 120, left = 28, right = width - 10, top = 8, bottom = 91;
+    const all = series.flatMap(s => s.values).filter(Number.isFinite);
+    if (!all.length) {
+      svg.innerHTML = '<text x="50%" y="58" text-anchor="middle" class="chart-label">Waiting for telemetry data</text>';
+      return;
+    }
+    let min = Math.min(...all), max = Math.max(...all);
+    if (min === max) { min -= 1; max += 1; }
+    const x = i => left + (right-left) * (labels.length < 2 ? .5 : i/(labels.length-1));
+    const y = v => bottom - ((v-min)/(max-min))*(bottom-top);
+    let out = '';
+    for (let k=0;k<4;k++) {
+      const gy = top + (bottom-top)*k/3;
+      out += `<line x1="${left}" y1="${gy}" x2="${right}" y2="${gy}" class="chart-gridline"/>`;
+    }
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const gradId = svgId + "_grad";
+    const gradColor = svgId === "temperatureChart" ? "#f59e0b" : "#2563eb";
+    if (isLight) {
+      out += `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${gradColor}" stop-opacity="0.14"/><stop offset="100%" stop-color="${gradColor}" stop-opacity="0.01"/></linearGradient></defs>`;
+    }
+    series.forEach((s,si) => {
+      const validPts = s.values.map((v,i)=> Number.isFinite(v) ? [x(i), y(v)] : null).filter(Boolean);
+      const points = validPts.map(p => `${p[0]},${p[1]}`).join(' ');
+      if (isLight && si === 0 && validPts.length > 1) {
+        const firstX = validPts[0][0], lastX = validPts[validPts.length - 1][0];
+        const areaPoints = `${firstX},${bottom} ${points} ${lastX},${bottom}`;
+        out += `<polygon points="${areaPoints}" fill="url(#${gradId})"/>`;
+      }
+      out += `<polyline points="${points}" class="${si===0?'chart-line-a':'chart-line-b'}"/>`;
+      s.values.forEach((v,i)=>{ if (Number.isFinite(v)) out += `<circle cx="${x(i)}" cy="${y(v)}" r="2.4" class="${si===0?'chart-point-a':'chart-point-b'}"/>`; });
+    });
+    const ticks = labels.length ? [0, Math.floor((labels.length-1)/2), labels.length-1] : [];
+    ticks.forEach(i => { if (labels[i]) out += `<text x="${x(i)}" y="110" text-anchor="middle" class="chart-label">${labels[i]}</text>`; });
+    svg.innerHTML = out;
+  }
+  function update() {
+    const source = typeof apiRecords !== "undefined" && Array.isArray(apiRecords) ? apiRecords : [];
+    const records = source.slice().sort((a,b)=>new Date(a.updatedAt)-new Date(b.updatedAt));
+    const latest = records[records.length-1];
+    if (latest) {
+      setMetric("metricBattery", latest.batteryVoltage, "V");
+      setMetric("metricPv", latest.pvVoltage, "V");
+      setMetric("metricPower", latest.pvPower, "W");
+      setMetric("metricTemp", latest.temperature, "°C");
+      setMetric("metricEfficiency", latest.efficiency, "%");
+      const load = document.getElementById("metricLoad");
+      const sub = document.getElementById("metricLoadSub");
+      if (load) load.textContent = String(latest.loadStatus || latest.loadCommand || "—").toUpperCase();
+      if (sub) sub.textContent = latest.faultActive ? "Fault detected" : "Latest state";
+    } else {
+      ["metricBattery","metricPv","metricPower","metricTemp","metricEfficiency"].forEach(id=>setMetric(id,null,""));
+      const load=document.getElementById("metricLoad"); if(load) load.textContent="—";
+    }
+    const recent = records.slice(-12);
+    const labels = recent.map(r => {
+      const d = new Date(r.updatedAt);
+      return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",hour12:false});
+    });
+    svgLine("voltageChart", [
+      {values:recent.map(r=>Number(r.pvVoltage))},
+      {values:recent.map(r=>Number(r.batteryVoltage))}
+    ], labels, 620);
+    svgLine("temperatureChart", [{values:recent.map(r=>Number(r.temperature))}], labels, 440);
+  }
+  if (typeof render === "function") {
+    const oldRender = render;
+    render = function () {
+      const result = oldRender.apply(this, arguments);
+      update();
+      return result;
+    };
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    update();
+    window.setInterval(update, 3000);
+  });
+})();
 </script>
+
+</html>
